@@ -1,48 +1,61 @@
-import java.util.Arrays;
-import java.util.Scanner;
+/******************************************************************************
 
-public class Main {
-    static int[] arr;
-    static int[] ch;
-    static boolean[] visited;
+                            Online Java Compiler.
+                Code, Compile, Run and Debug java program online.
+Write your code in this editor and press "Run" button to execute it.
+
+*******************************************************************************/
+import java.util.*;
+
+public class Main
+{
+    
     static int N, M;
-
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        N = scanner.nextInt();
-        M = scanner.nextInt();
-
-        arr = new int[N];
-        visited = new boolean[N];
-        ch = new int[M];
-
-        for (int i = 0; i < N; i++) {
-            arr[i] = scanner.nextInt();
-        }
-
-        Arrays.sort(arr);
-
-        dfs(0, 0);
-    }
-
+    static int[] arr;
+    static StringBuilder sb;
+    static boolean[] vis;
+    static int[] answer;
+    
     private static void dfs(int k, int start) {
+        
         if (k == M) {
             for (int i = 0; i < M; i++) {
-                System.out.print(ch[i] + " ");
+                sb.append(arr[i] + " ");
             }
-            System.out.println();
+            
+            sb.append("\n");
             return;
-        } else {
-            for (int i = start; i < N; i++) {
-                if (!visited[i]) {
-                    visited[i] = true;
-                    ch[k] = arr[i];
-                    dfs(k + 1, i);
-                    visited[i] = false;
-                }
-            }
         }
-
+        
+        for (int i = start; i < N; i++) {
+            if (!vis[i]) {
+                vis[i] = true;
+                arr[k] = answer[i];
+                dfs(k+1, i+1);
+                vis[i] = false;
+            } 
+ 
+        }
     }
+    
+	public static void main(String[] args) {
+	    Scanner scanner = new Scanner(System.in);
+	    sb = new StringBuilder();
+        
+	    N = scanner.nextInt();
+	    M = scanner.nextInt();
+	    
+	    arr = new int[M];
+	    answer = new int[N];
+	    for (int i = 0; i < N; i++) {
+	        answer[i] = scanner.nextInt();
+	    }
+	    
+	    Arrays.sort(answer);
+	    
+	    vis = new boolean[N];
+	    dfs(0, 0);
+        
+        System.out.println(sb);
+	}
 }
-
