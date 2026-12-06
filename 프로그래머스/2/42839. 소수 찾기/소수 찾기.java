@@ -1,49 +1,50 @@
 import java.util.*;
 
 class Solution {
-    static String[] arr;
-    static boolean[] visited;
-    static Set<Integer> nums = new HashSet<>();
+    
+    static char[] arr;
+    static boolean[] vis;
+    static Set<Integer> set;
+    
+    static void dfs(String k) {
+        
+        if (!k.isEmpty()) {
+            set.add(Integer.parseInt(k));
+        }
+       
+        for (int i = 0; i < arr.length; i++) {
+            if (!vis[i]) {
+                vis[i] = true; 
+                dfs(k + String.valueOf(arr[i]));
+                vis[i] = false;
+            }    
+        }
+    }
+    
     public int solution(String numbers) {
         int answer = 0;
-        arr = new String[numbers.length()];
-        visited = new boolean[numbers.length()];
-        dfs("", numbers, 0);
+        arr = numbers.toCharArray();
+        vis = new boolean[arr.length];
+        set = new HashSet<>();
         
-        for (int num : nums) {
-            if (isPrime(num)) {
+        dfs("");
+        
+        for (int s : set) {
+            if (isPrime(s)) {
                 answer++;
             }
         }
+        
         return answer;
     }
     
-    private void dfs(String now, String numbers, int depth) {
-        if (depth == numbers.length()) {
-            return;
+    static boolean isPrime(int number) {
+        int cnt = 0;
+        for (int i = 1; i <= number; i++) {
+            if (number % i == 0) cnt++;
         }
         
-        for (int i = 0; i < numbers.length(); i++) {
-            if (!visited[i]) {
-                visited[i] = true;                
-                nums.add(Integer.parseInt(now + numbers.charAt(i)));
-                dfs(now + numbers.charAt(i), numbers, depth + 1);    
-                visited[i] = false;
-            } 
-       
-        }
-    }
-    
-    private static boolean isPrime(int number) {
-        
-        if (number < 2) return false;
-        
-        for (int i = 2; i <= Math.sqrt(number); i++) {
-            if (number % i == 0) {
-                return false;
-            } 
-        }
-        
-        return true;
+        if (cnt == 2) return true;
+        return false;
     }
 }
