@@ -1,25 +1,26 @@
 class Solution {
     
-    static int max = Integer.MIN_VALUE;
-    static boolean[] visited;
+    static int maxStg = -1;
     
-    private static void dfs(int depth, int hp, int[][]dungeons) { 
-        
-        max = Math.max(max, depth);
+    static void dfs(int k, int stg, int[][] dungeons, boolean[] vis) {
+                
         for (int i = 0; i < dungeons.length; i++) {
-            if (!visited[i] && dungeons[i][0] <= hp) {
-                visited[i] = true;
-                dfs(depth + 1, hp - dungeons[i][1], dungeons);
-                visited[i] = false;
+            if (!vis[i] && dungeons[i][0] <= k) {
+                vis[i] = true;
+                dfs(k - dungeons[i][1], stg + 1, dungeons, vis);
+                vis[i] = false;
             }
         }
+        
+        maxStg = Math.max(maxStg, stg);
     }
     
     public int solution(int k, int[][] dungeons) {
-        int answer = -1;
-        visited = new boolean[dungeons.length];
-        dfs(0, k, dungeons);
-    
-        return max == Integer.MIN_VALUE ? answer : max;    
+        
+        boolean[] vis = new boolean[dungeons.length];
+        
+        dfs (k, 0, dungeons, vis);
+        
+        return maxStg;
     }
 }
