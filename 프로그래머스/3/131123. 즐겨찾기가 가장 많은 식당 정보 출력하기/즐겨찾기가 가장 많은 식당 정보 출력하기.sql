@@ -1,13 +1,19 @@
--- 코드를 입력하세요
-SELECT ri.food_type, ri.rest_id, ri.rest_name, ri.favorites
-FROM rest_info ri
-JOIN (
-    SELECT food_type, max(favorites) as max_favorites
-    FROM rest_info
-    GROUP BY food_type
-) max_ri
-    ON ri.food_type = max_ri.food_type 
-    AND ri.favorites = max_ri.max_favorites
 
-ORDER BY
-    ri.food_type desc;
+    
+-- 저 갯수를 가진 식당을 갖고오면되잖아
+
+SELECT 
+    food_type, rest_id, rest_name, favorites
+FROM
+    rest_info
+WHERE
+    (food_type, favorites) IN
+    (
+    -- 음식 종류 별 가장 많은 즐겨찾기 갯수 
+SELECT food_type, max(favorites)
+FROM
+    rest_info
+GROUP BY 
+    food_type
+    )
+ORDER BY food_type desc;
