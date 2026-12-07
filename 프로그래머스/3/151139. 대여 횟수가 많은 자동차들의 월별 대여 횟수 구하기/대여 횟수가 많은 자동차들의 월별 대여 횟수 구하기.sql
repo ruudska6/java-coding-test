@@ -1,19 +1,28 @@
--- 코드를 입력하세요
-SELECT MONTH(start_date) as MONTH, car_id, count(*) AS RECORDS
+
+
+SELECT MONTH(start_date) MONTH, CAR_ID, count(*) as RECORDS
 FROM
     car_rental_company_rental_history
-WHERE 
-    month(start_date) >= 8 AND month(start_date) <= 10 
-    AND year(start_date) = 2022
-    AND car_id IN (
-      SELECT car_id
-      FROM car_rental_company_rental_history
-      WHERE start_date >= '2022-08-01'
-        AND start_date < '2022-11-01'
-      GROUP BY car_id
-      HAVING COUNT(*) >= 5
-  )
-GROUP BY 
-    month(start_date), car_id
+where
+    car_id in (
+            SELECT car_id
+            FROM
+                car_rental_company_rental_history
+            WHERE
+                YEAR(START_DATE) = 2022 AND
+                MONTH(START_DATE) >= 8 AND 
+                MONTH(START_DATE) <= 10
+            GROUP BY
+                car_id
+            HAVING
+                count(start_date) >= 5     
+    )
+    AND 
+    YEAR(START_DATE) = 2022 AND
+    MONTH(START_DATE) >= 8 AND 
+    MONTH(START_DATE) <= 10
+    
+GROUP BY
+    MONTH(START_DATE), CAR_ID
 ORDER BY
-    MONTH asc, car_id desc
+    MONTH(START_DATE) asc, car_id desc
