@@ -1,54 +1,55 @@
 import java.util.*;
 
 class Solution {
-    static int[] dx = new int[] {-1, 1, 0, 0}; 
-    static int[] dy = new int[] {0, 0, -1, 1};
-    static boolean[][] visited;
     
-    private static int bfs(int x, int y, int[][] maps) {
-        Queue<int[]> q = new LinkedList<>();
+    static int[] dx = {-1 , 1, 0, 0};
+    static int[] dy = {0, 0, -1, 1};
+    
+    static boolean[][] vis;
+    
+    static int n, m;
+    
+    static void bfs(int x, int y, int[][] maps) {
+        Queue<int[]> q = new ArrayDeque<>();
         q.offer(new int[] {x, y});
-        visited[x][y] = true;
-        
-        int cnt = 1;
+        vis[x][y] = true;
         
         while (!q.isEmpty()) {
-            int len = q.size();
-            for (int i = 0; i < len; i++) {
-                int[] cur = q.poll();
-                int curX = cur[0];
-                int curY = cur[1];
-                for (int j = 0; j < 4; j++) {
-                    int nx = curX + dx[j];
-                    int ny = curY + dy[j];
-                    
-                    int n = maps.length - 1;
-                    int m = maps[0].length - 1;
-                                        
-                    if (nx >= 0 && nx <= n && ny >= 0 && ny <= m 
-                        && !visited[nx][ny] && maps[nx][ny] == 1) {
-                        
-                        if (nx == n && ny == m) return cnt + 1;
-                        
+            int[] now = q.poll();
+            for (int i = 0; i < 4; i++) {
+                int nx = now[0] + dx[i];
+                int ny = now[1] + dy[i];
+                
+                if (nx >= 0 && nx < n && ny >= 0 && ny < m) {
+                    if (!vis[nx][ny] && maps[nx][ny] == 1) {
                         q.offer(new int[] {nx, ny});
-                        visited[nx][ny] = true;
+                        vis[nx][ny] = true;
+                        maps[nx][ny] = maps[now[0]][now[1]] + 1;
                     }
                 }
             }
-            
-           cnt++;
         }
-        
-        return -1;
-    }
+    } 
     
     public int solution(int[][] maps) {
         int answer = 0;
+        n = maps.length;
+        m = maps[0].length;
         
-        visited = new boolean[maps.length][maps[0].length];
+        vis = new boolean[n][m];
         
-        answer = bfs(0, 0, maps);
+        bfs (0, 0, maps);
         
-        return answer;
+        for (int i = 0 ; i < n; i++) {
+            System.out.println(Arrays.toString(maps[i]));
+        }
+        
+        if (maps[n-1][m-1] > 1) {
+            return maps[n-1][m-1];
+        } else {
+            return -1;
+        }
+        
+
     }
 }
