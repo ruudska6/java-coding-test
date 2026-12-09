@@ -1,18 +1,19 @@
 -- 코드를 입력하세요
-SELECT a.author_id, author_name, category, sum(b.price * bs.sales) as TOTAL_SALES
-FROM
+SELECT 
+    a.author_id, author_name, category, sum(price * sales)
+FROM 
+    book_sales bs
+JOIN
     book b
+    ON bs.book_id = b.book_id
 JOIN
     author a
     ON b.author_id = a.author_id
-JOIN
-    book_sales bs
-    ON b.book_id = bs.book_id
 
-WHERE   
-    YEAR(bs.sales_date) = '2022' AND
-    MONTH(bs.sales_date) = '1'
+WHERE
+    YEAR(SALES_DATE) = 2022 AND MONTH(SALES_DATE) = 1
 GROUP BY
-    a.author_id, b.category
+    author_name, category
+
 ORDER BY
-    a.author_id asc, b.category desc;
+    a.author_id asc, category desc
