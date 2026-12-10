@@ -2,19 +2,17 @@ import java.util.*;
 
 class Solution {
     public String[] solution(String[] strings, int n) {
-        String[] answer = strings;
         
-        
-        Arrays.sort (answer, (a, b) -> {
-            
-            int result = Character.compare(a.charAt(n), b.charAt(n));
-        
-            if (result == 0) {
+        Arrays.sort(strings, (a, b) -> {
+           
+            if (a.charAt(n) == b.charAt(n)) {
                 return a.compareTo(b);
             }
             
-            return result;
+            return a.charAt(n) - b.charAt(n);
         });
+        
+        String[] answer = strings;
         
         return answer;
     }
